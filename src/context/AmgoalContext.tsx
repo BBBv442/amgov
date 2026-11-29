@@ -34,19 +34,65 @@ import type {
   GovernancePolicy,
   LifecycleStage14,
   NotificationItem,
+  PlatformHubId,
   PrivacyAssessmentRecord,
   QualityIssue,
   QualityRule,
   RoleId,
   SecurityPolicyRule,
+  SourceHealthStatus,
 } from '../types/amgoal';
 import {
   applyApprovalAction,
+  checkPlatformEligibility,
   getRoleDefinition,
   validateExternalSharingGate,
 } from '../utils/amgoalEngine';
 
-const STORAGE_KEY = 'amgoal_enterprise_prototype_v2';
+const STORAGE_KEY = 'amgoal_simple_v3';
+
+const INITIAL_SOURCE_HEALTH: SourceHealthStatus[] = [
+  {
+    id: 'SRC-01',
+    sourceName: 'Gateway สถาบันการเงิน & VASP (STR/CTR)',
+    agency: 'สถาบันการเงินภาคเอกชน (Sim)',
+    endpoint: 'https://fiu-gw.demo.local/v1/health',
+    status: 'Connected',
+    latencyMs: 38,
+    lastCheckedAt: '2026-11-29 14:40:00',
+    uptimePercent: 99.94,
+  },
+  {
+    id: 'SRC-02',
+    sourceName: 'Linkage Center ทะเบียนราษฎร (DOPA)',
+    agency: 'กรมการปกครอง (DOPA Sim)',
+    endpoint: 'https://linkage.demo.local/api/ping',
+    status: 'Connected',
+    latencyMs: 52,
+    lastCheckedAt: '2026-11-29 14:40:00',
+    uptimePercent: 99.82,
+  },
+  {
+    id: 'SRC-03',
+    sourceName: 'คลังข้อมูลนิติบุคคล & UBO (DBD)',
+    agency: 'กรมพัฒนาธุรกิจการค้า (DBD Sim)',
+    endpoint: 'https://dbd-ubo.demo.local/v2/status',
+    status: 'Connected',
+    latencyMs: 64,
+    lastCheckedAt: '2026-11-29 14:40:00',
+    uptimePercent: 99.51,
+  },
+  {
+    id: 'SRC-04',
+    sourceName: 'ระบบข้อมูลศุลกากร & การค้าระหว่างประเทศ',
+    agency: 'กรมศุลกากร (Customs Sim)',
+    endpoint: 'https://customs-trade.demo.local/health',
+    status: 'Paused',
+    latencyMs: 145,
+    lastCheckedAt: '2026-11-29 14:35:00',
+    uptimePercent: 97.9,
+  },
+];
 
 interface AmgoalPersistedState {
   language: AppLanguage;
@@ -69,6 +115,8 @@ interface AmgoalPersistedState {
   favorites: string[];
   recentlyViewed: string[];
   buddhistCalendar: boolean;
+  sourceHealth: SourceHealthStatus[];
+  heartbeatIntervalMin: 5 | 10 | 15;
 }
 
 function getInitialPersistedState(): AmgoalPersistedState {
@@ -98,6 +146,8 @@ function getInitialPersistedState(): AmgoalPersistedState {
           favorites: parsed.favorites ?? ['DEMO-ASSET-001', 'DEMO-ASSET-002'],
           recentlyViewed: parsed.recentlyViewed ?? ['DEMO-ASSET-001'],
           buddhistCalendar: parsed.buddhistCalendar ?? false,
+          sourceHealth: parsed.sourceHealth ?? INITIAL_SOURCE_HEALTH,
+          heartbeatIntervalMin: parsed.heartbeatIntervalMin ?? 5,
         };
       }
     }
@@ -125,6 +175,8 @@ function getInitialPersistedState(): AmgoalPersistedState {
     favorites: ['DEMO-ASSET-001', 'DEMO-ASSET-002'],
     recentlyViewed: ['DEMO-ASSET-001'],
     buddhistCalendar: false,
+    sourceHealth: INITIAL_SOURCE_HEALTH,
+    heartbeatIntervalMin: 5,
   };
 }
 
@@ -164,6 +216,12 @@ interface AmgoalContextValue {
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
   addSecurityRule: (rule: Omit<SecurityPolicyRule, 'id'>) => void;
+  toggleAssetPlatform: (assetId: string, hubId: PlatformHubId) => void;
+  runSourceHeartbeatNow: () => void;
+  setHeartbeatInterval: (min: 5 | 10 | 15) => void;
+  toggleSourceStatus: (sourceId: string, status: SourceHealthStatus['status']) => void;
+  markDatasetReviewed: (assetId: string) => void;
+  logSandboxEyeToggle: (fieldLabel: string, opened: boolean, allowed: boolean) => void;
   resetDemoData: () => void;
 }
 
@@ -669,6 +727,164 @@ export function AmgoalProvider({ children }: { children: ReactNode }) {
     setBanner({ kind: 'success', text: `เพิ่มกฎความปลอดภัย ${id} สำเร็จ` });
   };
 
+  const toggleAssetPlatform = (assetId: string, hubId: PlatformHubId) => {
+    const target = state.assets.find((a) => a.id === assetId);
+    if (!target) return;
+    const current = target.targetPlatforms ?? [];
+    const willEnable = !current.includes(hubId);
+    if (willEnable) {
+      const check = checkPlatformEligibility(target, hubId);
+      if (!check.eligible) {
+        setBanner({ kind: 'error', text: `ไม่สามารถส่ง ${assetId} ไปยัง ${hubId}: ${check.reason}` });
+        return;
+      }
+    }
+    const updated = willEnable ? [...current, hubId] : current.filter((h) => h !== hubId);
+    setState((prev) => ({
+      ...prev,
+      assets: prev.assets.map((a) => (a.id === assetId ? { ...a, targetPlatforms: updated } : a)),
+      auditEvents: [
+        makeAudit(
+          'Data Exchange',
+          'Platform Hub Sync',
+          assetId,
+          'DataAsset',
+          target.englishName,
+          current.join(', ') || 'None',
+          updated.join(', ') || 'None',
+          `${willEnable ? 'เปิดส่งข้อมูลไปยัง' : 'ยกเลิกการส่งไปยัง'}แพลตฟอร์ม ${hubId}`
+        ),
+        ...prev.auditEvents,
+      ],
+    }));
+    setBanner({
+      kind: 'success',
+      text: `${willEnable ? 'เปิดเชื่อมโยงส่งข้อมูล' : 'ปิดการส่งข้อมูล'} ${assetId} → ${hubId} และบันทึก Audit Log แล้ว`,
+    });
+  };
+
+  const runSourceHeartbeatNow = () => {
+    const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    setState((prev) => ({
+      ...prev,
+      sourceHealth: prev.sourceHealth.map((src) => ({
+        ...src,
+        lastCheckedAt: nowStr,
+        latencyMs:
+          src.status === 'Connected'
+            ? Math.max(22, Math.min(95, src.latencyMs + Math.floor(Math.random() * 11) - 5))
+            : src.status === 'Paused'
+              ? 0
+              : 0,
+      })),
+      auditEvents: [
+        makeAudit(
+          'Quality Rule Execution',
+          'Source Heartbeat',
+          'SRC-HEALTH-ALL',
+          'SourceGateway',
+          'All Upstream Sources',
+          'Scheduled',
+          `Checked at ${nowStr}`,
+          `ตรวจสถานะการเชื่อมต่อแหล่งข้อมูลต้นทาง (รอบทุก ${state.heartbeatIntervalMin} นาที)`
+        ),
+        ...prev.auditEvents,
+      ],
+    }));
+    setBanner({ kind: 'success', text: `ตรวจสอบสถานะการเชื่อมต่อแหล่งข้อมูลต้นทางทุกจุดสำเร็จ (${nowStr})` });
+  };
+
+  const setHeartbeatInterval = (min: 5 | 10 | 15) => {
+    setState((prev) => ({ ...prev, heartbeatIntervalMin: min }));
+    setBanner({ kind: 'success', text: `ตั้งรอบตรวจสอบความพร้อมแหล่งข้อมูลต้นทางอัตโนมัติเป็นทุกๆ ${min} นาที` });
+  };
+
+  const toggleSourceStatus = (sourceId: string, status: SourceHealthStatus['status']) => {
+    const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    setState((prev) => {
+      const target = prev.sourceHealth.find((s) => s.id === sourceId);
+      if (!target) return prev;
+      return {
+        ...prev,
+        sourceHealth: prev.sourceHealth.map((s) =>
+          s.id === sourceId
+            ? {
+                ...s,
+                status,
+                latencyMs: status === 'Connected' ? 42 : 0,
+                lastCheckedAt: nowStr,
+              }
+            : s
+        ),
+        auditEvents: [
+          makeAudit(
+            'Data Exchange',
+            'Node Graph Connection',
+            sourceId,
+            'SourceGateway',
+            target.sourceName,
+            target.status,
+            status,
+            `เปลี่ยนสถานะการเชื่อมโยงสายธารข้อมูลเป็น ${status}`
+          ),
+          ...prev.auditEvents,
+        ],
+      };
+    });
+    setBanner({
+      kind: status === 'Disconnected' ? 'error' : 'success',
+      text: `ปรับสถานะการเชื่อมต่อ ${sourceId} เป็น "${status}" แล้ว`,
+    });
+  };
+
+  const markDatasetReviewed = (assetId: string) => {
+    const today = new Date().toISOString().slice(0, 10);
+    setState((prev) => {
+      const target = prev.assets.find((a) => a.id === assetId);
+      if (!target) return prev;
+      return {
+        ...prev,
+        assets: prev.assets.map((a) =>
+          a.id === assetId ? { ...a, lastReviewedDate: today, lastUpdated: today } : a
+        ),
+        auditEvents: [
+          makeAudit(
+            'Data Lifecycle Change',
+            'Annual Review (1-Year)',
+            assetId,
+            'DataAsset',
+            target.englishName,
+            target.lastReviewedDate ?? 'N/A',
+            today,
+            'บันทึกผลการทบทวนวงจรชีวิตและความคุ้มค่าของข้อมูลรอบ 1 ปี'
+          ),
+          ...prev.auditEvents,
+        ],
+      };
+    });
+    setBanner({ kind: 'success', text: `บันทึกการทบทวนข้อมูลรอบ 1 ปีสำหรับ ${assetId} เรียบร้อยแล้ว` });
+  };
+
+  const logSandboxEyeToggle = (fieldLabel: string, opened: boolean, allowed: boolean) => {
+    setState((prev) => ({
+      ...prev,
+      auditEvents: [
+        makeAudit(
+          'View Data Asset',
+          'PDPA Sandbox Preview',
+          fieldLabel,
+          'SandboxField',
+          fieldLabel,
+          opened ? 'Masked' : 'Unmasked',
+          opened ? (allowed ? 'Unmasked Preview' : 'Blocked (Role Restricted)') : 'Masked',
+          opened ? 'ผู้ใช้กดเปิดตาดูตัวอย่างข้อมูล Sandbox' : 'ผู้ใช้กดปิดตาปกปิดข้อมูล Sandbox',
+          opened && !allowed ? 'BLOCKED' : 'SUCCESS'
+        ),
+        ...prev.auditEvents,
+      ],
+    }));
+  };
+
   const resetDemoData = () => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -696,6 +912,8 @@ export function AmgoalProvider({ children }: { children: ReactNode }) {
       favorites: ['DEMO-ASSET-001', 'DEMO-ASSET-002'],
       recentlyViewed: ['DEMO-ASSET-001'],
       buddhistCalendar: false,
+      sourceHealth: INITIAL_SOURCE_HEALTH,
+      heartbeatIntervalMin: 5,
     });
     setBanner({ kind: 'success', text: 'รีเซ็ตข้อมูลสาธิต AMGOAL กลับสู่ค่าเริ่มต้นทั้งหมดแล้ว' });
   };
@@ -747,6 +965,12 @@ export function AmgoalProvider({ children }: { children: ReactNode }) {
             notifications: prev.notifications.map((n) => ({ ...n, read: true })),
           })),
         addSecurityRule,
+        toggleAssetPlatform,
+        runSourceHeartbeatNow,
+        setHeartbeatInterval,
+        toggleSourceStatus,
+        markDatasetReviewed,
+        logSandboxEyeToggle,
         resetDemoData,
       }}
     >

@@ -229,6 +229,55 @@ export const INITIAL_DATA_ASSETS: DataAsset[] = ASSET_TEMPLATES.map((tpl, idx) =
     timeliness: Math.min(100, Number((base - 0.3).toFixed(1))),
     integrity: Math.min(100, Number((base + 0.2).toFixed(1))),
   };
+  const dgaCategories: NonNullable<DataAsset['dgaCategory']>[] = [
+    'ข้อมูลระเบียน',
+    'ข้อมูลสถิติ',
+    'ข้อมูลอ้างอิง',
+    'ข้อมูลเครือข่าย/เชิงพื้นที่',
+    'ข้อมูลรายงาน/ข่าวกรอง',
+  ];
+  const dgaCategory =
+    tpl.domainIdx === 7
+      ? 'ข้อมูลสถิติ'
+      : tpl.domainIdx === 6
+        ? 'ข้อมูลอ้างอิง'
+        : tpl.domainIdx === 5
+          ? idx % 2 === 0
+            ? 'ข้อมูลเครือข่าย/เชิงพื้นที่'
+            : 'ข้อมูลรายงาน/ข่าวกรอง'
+          : dgaCategories[idx % 2 === 0 ? 0 : 4];
+  const formatSets: Array<NonNullable<DataAsset['formats']>> = [
+    ['API', 'JSON'],
+    ['API', 'CSV', 'XLS'],
+    ['CSV', 'XLS', 'PDF'],
+    ['API', 'PDF'],
+    ['API', 'CSV', 'JSON'],
+  ];
+  const agencies = [
+    'สถาบันการเงินภาคเอกชน (Sim)',
+    'สำนักงาน ปปง. (AMLO Sim)',
+    'กรมการปกครอง (DOPA Sim)',
+    'กรมพัฒนาธุรกิจการค้า (DBD Sim)',
+    'กรมศุลกากร (Customs Sim)',
+    'สำนักงาน ก.ล.ต. (SEC Sim)',
+    'เครือข่าย FIU นานาชาติ (Egmont Sim)',
+  ];
+  const createdYear = idx % 3 === 0 ? '2025' : '2026';
+  const createdMonth = String((idx % 9) + 1).padStart(2, '0');
+  const createdDay = String((idx % 20) + 5).padStart(2, '0');
+  const createdDate = `${createdYear}-${createdMonth}-${createdDay}`;
+  const lastReviewedDate = idx % 4 === 0 ? '2025-11-10' : idx % 4 === 1 ? '2025-12-20' : '2026-07-15';
+  const apiCallsTotal = idx === 0 ? 18420 : idx === 1 ? 14290 : 850 + ((32 - idx) * 310);
+  const exportCountTotal = idx === 2 ? 1240 : 45 + ((32 - idx) * 28);
+  const targetPlatforms: NonNullable<DataAsset['targetPlatforms']> =
+    tpl.classification === 'PUBLIC'
+      ? ['data.go.th', 'gdcatalog.go.th', 'thang_rath']
+      : tpl.approval === 'Approved'
+        ? tpl.classification === 'RESTRICTED'
+          ? ['gdcatalog.go.th', 'dxc', 'fatf']
+          : ['gdcatalog.go.th', 'linkage_center']
+        : ['gdcatalog.go.th'];
+
   return {
     id: `DEMO-ASSET-${num}`,
     thaiName: tpl.thaiName,
@@ -280,6 +329,14 @@ export const INITIAL_DATA_ASSETS: DataAsset[] = ASSET_TEMPLATES.map((tpl, idx) =
       location: 'Mock Sovereign Vault Region-TH',
     },
     qualityBreakdown: breakdown,
+    dgaCategory,
+    formats: formatSets[idx % formatSets.length],
+    agencyName: agencies[idx % agencies.length],
+    createdDate,
+    lastReviewedDate,
+    apiCallsTotal,
+    exportCountTotal,
+    targetPlatforms,
   };
 });
 

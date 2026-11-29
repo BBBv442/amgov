@@ -3,10 +3,14 @@ import assert from 'node:assert/strict';
 import {
   applyApprovalAction,
   canRoleActOnApproval,
+  checkPlatformEligibility,
+  computeDatasetReviewMetrics,
   computeImpactAnalysis,
+  computeQuality6Summary,
   computeQuality7Score,
   exportRowsToCsv,
   maskFieldForDisplay,
+  maskSandboxValue,
   validateExternalSharingGate,
 } from './amgoalEngine';
 import type {
@@ -248,4 +252,76 @@ test('maskFieldForDisplay protects tokenized fields for unauthorized roles', () 
 test('exportRowsToCsv formats quoted headers and values safely', () => {
   const csv = exportRowsToCsv(['ID', 'Note'], [['DEMO-1', 'Line "A"']]);
   assert.equal(csv, '"ID","Note"\n"DEMO-1","Line ""A"""');
+});
+
+test('computeQuality6Summary computes 6 international standard dimensions accurately', () => {
+  const summary = computeQuality6Summary([
+    makeAsset(),
+    makeAsset({
+      id: 'DEMO-ASSET-002',
+      qualityBreakdown: {
+        accuracy: 85,
+        completeness: 84,
+        consistency: 86,
+        validity: 85,
+        uniqueness: 88,
+        timeliness: 83,
+        integrity: 84,
+      },
+    }),
+  ]);
+  assert.equal(summary.dimensions.length, 6);
+  assert.equal(summary.dimensions[0].key, 'accuracy');
+  assert.equal(summary.dimensions[0].score, 90);
+});
+
+test('computeDatasetReviewMetrics flags 1-year review due and classifies ROI tier', () => {
+  const dueSoon = computeDatasetReviewMetrics(
+    makeAsset({
+      createdDate: '2025-11-15',
+      lastReviewedDate: '2025-11-15',
+      usageCount: 3000,
+      apiCallsTotal: 1200,
+      exportCountTotal: 300,
+    }),
+    '2026-11-29'
+  );
+  assert.equal(dueSoon.reviewDue, true);
+  assert.ok(dueSoon.daysUntilReview < 0);
+  assert.equal(dueSoon.valueTier, 'คุ้มค่าสูงมาก');
+
+  const lowUse = computeDatasetReviewMetrics(
+    makeAsset({
+      createdDate: '2025-11-01',
+      lastReviewedDate: '2026-08-01',
+      usageCount: 25,
+      apiCallsTotal: 0,
+      exportCountTotal: 5,
+    }),
+    '2026-11-29'
+  );
+  assert.equal(lowUse.reviewDue, false);
+  assert.equal(lowUse.valueTier, 'ใช้งานน้อย — ควรทบทวน');
+});
+
+test('checkPlatformEligibility enforces PUBLIC rule for data.go.th and approval for DXC', () => {
+  const restricted = makeAsset({ classification: 'RESTRICTED', containsPersonalData: true });
+  assert.equal(checkPlatformEligibility(restricted, 'data.go.th').eligible, false);
+  assert.equal(checkPlatformEligibility(restricted, 'dxc').eligible, true);
+
+  const pub = makeAsset({ classification: 'PUBLIC', containsPersonalData: false });
+  assert.equal(checkPlatformEligibility(pub, 'data.go.th').eligible, true);
+});
+
+test('maskSandboxValue toggles visibility strictly according to role permission', () => {
+  const closed = maskSandboxValue('1-1099-00123-99-1', 'RESTRICTED', 'dpo', false);
+  assert.equal(closed.masked, true);
+  assert.ok(closed.display.includes('••••••'));
+
+  const openedDpo = maskSandboxValue('1-1099-00123-99-1', 'RESTRICTED', 'dpo', true);
+  assert.equal(openedDpo.masked, false);
+  assert.equal(openedDpo.display, '1-1099-00123-99-1');
+
+  const openedAnalyst = maskSandboxValue('1-1099-00123-99-1', 'RESTRICTED', 'analyst', true);
+  assert.equal(openedAnalyst.masked, true);
 });

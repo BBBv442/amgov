@@ -734,3 +734,206 @@ export function exportRowsToCsv(
     ...rows.map((row) => row.map(escapeCell).join(',')),
   ].join('\n');
 }
+
+export const QUALITY_6_DIMENSIONS: Array<{
+  key: Exclude<QualityDimension7, 'integrity'>;
+  labelTh: string;
+  labelEn: string;
+  descTh: string;
+}> = [
+  { key: 'accuracy', labelTh: 'ความถูกต้อง', labelEn: 'Accuracy', descTh: 'ข้อมูลตรงตามข้อเท็จจริงจากแหล่งอ้างอิง' },
+  { key: 'completeness', labelTh: 'ความครบถ้วน', labelEn: 'Completeness', descTh: 'ฟิลด์บังคับไม่มีค่าว่าง (Null/Missing)' },
+  { key: 'consistency', labelTh: 'ความสอดคล้อง', labelEn: 'Consistency', descTh: 'ข้อมูลตรงกันระหว่างระบบต้นทางและปลายทาง' },
+  { key: 'validity', labelTh: 'ถูกต้องตามรูปแบบ', labelEn: 'Validity', descTh: 'เป็นไปตามโครงสร้าง วันที่ รหัสมาตรฐาน ISO' },
+  { key: 'uniqueness', labelTh: 'ไม่ซ้ำซ้อน', labelEn: 'Uniqueness', descTh: 'ไม่มีรายการรหัสหลักซ้ำกัน (No Duplicates)' },
+  { key: 'timeliness', labelTh: 'ความทันเวลา', labelEn: 'Timeliness', descTh: 'ปรับปรุงข้อมูลตรงตามกำหนด SLA ที่ตกลงไว้' },
+];
+
+export function computeQuality6Summary(assets: DataAsset[]): {
+  overallAvg: number;
+  dimensions: Array<{
+    key: Exclude<QualityDimension7, 'integrity'>;
+    labelTh: string;
+    labelEn: string;
+    descTh: string;
+    score: number;
+  }>;
+} {
+  const count = Math.max(1, assets.length);
+  const dimensions = QUALITY_6_DIMENSIONS.map((d) => {
+    const sum = assets.reduce((acc, a) => acc + (a.qualityBreakdown?.[d.key] ?? a.qualityScore), 0);
+    return {
+      ...d,
+      score: Math.round((sum / count) * 10) / 10,
+    };
+  });
+  const overallAvg =
+    Math.round((dimensions.reduce((s, d) => s + d.score, 0) / dimensions.length) * 10) / 10;
+  return { overallAvg, dimensions };
+}
+
+export function computeDatasetReviewMetrics(
+  asset: DataAsset,
+  referenceDateIso: string = '2026-11-29'
+): {
+  createdDate: string;
+  lastReviewedDate: string;
+  nextReviewDate: string;
+  ageDays: number;
+  daysSinceLastReview: number;
+  daysUntilReview: number;
+  reviewDue: boolean;
+  totalUsages: number;
+  monthlyUsageAvg: number;
+  valueTier: 'คุ้มค่าสูงมาก' | 'คุ้มค่าปานกลาง' | 'ใช้งานน้อย — ควรทบทวน';
+  reviewRecommendation: string;
+} {
+  const created = asset.createdDate ?? '2025-11-01';
+  const lastRev = asset.lastReviewedDate ?? created;
+  const refMs = Date.parse(referenceDateIso);
+  const createdMs = Date.parse(created);
+  const lastRevMs = Date.parse(lastRev);
+
+  const ageDays = Math.max(1, Math.round((refMs - createdMs) / 86_400_000));
+  const daysSinceLastReview = Math.max(0, Math.round((refMs - lastRevMs) / 86_400_000));
+  const daysUntilReview = 365 - daysSinceLastReview;
+  const reviewDue = daysUntilReview <= 30;
+
+  const nextRevDateObj = new Date(lastRevMs + 365 * 86_400_000);
+  const nextReviewDate = nextRevDateObj.toISOString().slice(0, 10);
+
+  const totalUsages =
+    asset.usageCount + (asset.apiCallsTotal ?? 0) + (asset.exportCountTotal ?? 0);
+  const monthsActive = Math.max(1, ageDays / 30);
+  const monthlyUsageAvg = Math.round(totalUsages / monthsActive);
+
+  let valueTier: 'คุ้มค่าสูงมาก' | 'คุ้มค่าปานกลาง' | 'ใช้งานน้อย — ควรทบทวน' = 'คุ้มค่าปานกลาง';
+  let reviewRecommendation = 'มีการใช้งานสม่ำเสมอ แนะนำคงสถานะและทบทวน Metadata ตามรอบ 1 ปี';
+  if (monthlyUsageAvg >= 150) {
+    valueTier = 'คุ้มค่าสูงมาก';
+    reviewRecommendation = 'ข้อมูลสำคัญถูกเรียกใช้ต่อเนื่อง ควรจัดลำดับความสำคัญ SLA ระดับสูง';
+  } else if (monthlyUsageAvg < 40) {
+    valueTier = 'ใช้งานน้อย — ควรทบทวน';
+    reviewRecommendation = 'ยอดใช้งานเฉลี่ยต่ำกว่าเกณฑ์ ควรทบทวนความจำเป็นหรือย้ายเข้าคลังเก็บ (Archive)';
+  }
+
+  return {
+    createdDate: created,
+    lastReviewedDate: lastRev,
+    nextReviewDate,
+    ageDays,
+    daysSinceLastReview,
+    daysUntilReview,
+    reviewDue,
+    totalUsages,
+    monthlyUsageAvg,
+    valueTier,
+    reviewRecommendation,
+  };
+}
+
+export const PLATFORM_HUBS: Array<{
+  id: 'data.go.th' | 'gdcatalog.go.th' | 'dxc' | 'linkage_center' | 'thang_rath' | 'fatf';
+  name: string;
+  scope: 'ประเทศไทย' | 'สากล';
+  description: string;
+  requirementNote: string;
+}> = [
+  {
+    id: 'data.go.th',
+    name: 'data.go.th (Open Data กลาง)',
+    scope: 'ประเทศไทย',
+    description: 'ศูนย์กลางข้อมูลเปิดภาครัฐ (เฉพาะชุดข้อมูลสาธารณะ PUBLIC / สถิติรวม)',
+    requirementNote: 'ต้องเป็นระดับ PUBLIC และไม่เปิดเผยข้อมูลส่วนบุคคล',
+  },
+  {
+    id: 'gdcatalog.go.th',
+    name: 'GD Catalog (บัญชีข้อมูลภาครัฐ DGA)',
+    scope: 'ประเทศไทย',
+    description: 'ระบบบัญชีข้อมูลภาครัฐตามมาตรฐานสำนักงานพัฒนารัฐบาลดิจิทัล (DGA)',
+    requirementNote: 'ส่งเฉพาะคำอธิบาย Metadata และ Data Dictionary ตามมาตรฐาน DGA',
+  },
+  {
+    id: 'dxc',
+    name: 'DXC (ศูนย์แลกเปลี่ยนข้อมูลกระบวนการยุติธรรม)',
+    scope: 'ประเทศไทย',
+    description: 'แลกเปลี่ยนข้อมูลสนับสนุนการบังคับใช้กฎหมายและกระบวนการยุติธรรม',
+    requirementNote: 'ต้องมี MOU + ยืนยัน mTLS และผ่าน DPO Review',
+  },
+  {
+    id: 'linkage_center',
+    name: 'Linkage Center (กรมการปกครอง)',
+    scope: 'ประเทศไทย',
+    description: 'เชื่อมโยงตรวจสอบข้อมูลทะเบียนราษฎรและตัวตนภาครัฐแบบปลอดภัย',
+    requirementNote: 'จำกัดเฉพาะ Purpose Limitation + บันทึก Audit 100%',
+  },
+  {
+    id: 'thang_rath',
+    name: 'ทางรัฐ (Super App ภาครัฐ)',
+    scope: 'ประเทศไทย',
+    description: 'บริการข้อมูลสถิติ/แจ้งเตือนสาธารณะและบริการประชาชนผ่านแอปทางรัฐ',
+    requirementNote: 'ต้องเป็นข้อมูลระดับ PUBLIC หรือ K-Anonymized เท่านั้น',
+  },
+  {
+    id: 'fatf',
+    name: 'FATF / Egmont Secure Web',
+    scope: 'สากล',
+    description: 'เครือข่ายแลกเปลี่ยนข่าวกรองทางการเงินระหว่างหน่วย FIU นานาชาติ',
+    requirementNote: 'ต้องผ่าน Security, Legal และ Privacy Review ระดับสากล',
+  },
+];
+
+export function checkPlatformEligibility(
+  asset: DataAsset,
+  hubId: 'data.go.th' | 'gdcatalog.go.th' | 'dxc' | 'linkage_center' | 'thang_rath' | 'fatf'
+): { eligible: boolean; reason: string } {
+  if (hubId === 'data.go.th' || hubId === 'thang_rath') {
+    if (asset.classification !== 'PUBLIC' || asset.containsPersonalData) {
+      return {
+        eligible: false,
+        reason: `แพลตฟอร์ม ${hubId} เผยแพร่ได้เฉพาะข้อมูล PUBLIC ที่ไม่มีข้อมูลส่วนบุคคล (ชุดนี้คือ ${asset.classification})`,
+      };
+    }
+    return { eligible: true, reason: 'ผ่านเกณฑ์ข้อมูลเปิดเผยสาธารณะ' };
+  }
+  if (hubId === 'gdcatalog.go.th') {
+    if (asset.metadataCompleteness < 80) {
+      return { eligible: false, reason: 'ความครบถ้วนของ Metadata ต้อง >= 80% ตามเกณฑ์ DGA' };
+    }
+    return { eligible: true, reason: 'พร้อมส่งรายการบัญชี Metadata เข้า GD Catalog' };
+  }
+  if (asset.approvalStatus !== 'Approved') {
+    return { eligible: false, reason: 'ชุดข้อมูลยังไม่ได้รับการอนุมัติครบขั้นตอน' };
+  }
+  return { eligible: true, reason: 'ผ่านเกณฑ์การแลกเปลี่ยนข้อมูลความมั่นคงปลอดภัยสูง' };
+}
+
+export function maskSandboxValue(
+  value: string,
+  classification: ClassificationLevel,
+  roleId: RoleId,
+  eyeOpen: boolean
+): { display: string; masked: boolean; reason: string } {
+  const role = getRoleDefinition(roleId);
+  if (!eyeOpen) {
+    if (classification === 'PUBLIC') {
+      return { display: value, masked: false, reason: 'ข้อมูลเปิดเผย (PUBLIC)' };
+    }
+    if (value.length <= 5) {
+      return { display: '•••••', masked: true, reason: 'ปิดตาซ่อนข้อมูลส่วนบุคคล' };
+    }
+    return {
+      display: `${value.slice(0, 3)}••••••${value.slice(-2)}`,
+      masked: true,
+      reason: 'ปิดตาปกปิดข้อมูลตาม PDPA',
+    };
+  }
+  if (classification === 'PUBLIC' || role.permissions.unmaskTokenizedPreview) {
+    return { display: value, masked: false, reason: `เปิดดูข้อมูลจริงตามสิทธิ์ ${role.nameTh}` };
+  }
+  return {
+    display: value.length <= 5 ? '•••••' : `${value.slice(0, 3)}••••••${value.slice(-2)}`,
+    masked: true,
+    reason: `บทบาท ${role.nameTh} ไม่มีสิทธิ์เปิดดูข้อมูล ${classification}`,
+  };
+}

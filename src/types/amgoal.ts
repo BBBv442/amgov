@@ -161,6 +161,41 @@ export interface DataAsset {
     location: string;
   };
   qualityBreakdown: Record<QualityDimension7, number>;
+  dgaCategory?: 'ข้อมูลระเบียน' | 'ข้อมูลสถิติ' | 'ข้อมูลอ้างอิง' | 'ข้อมูลเครือข่าย/เชิงพื้นที่' | 'ข้อมูลรายงาน/ข่าวกรอง';
+  formats?: Array<'API' | 'CSV' | 'XLS' | 'PDF' | 'JSON'>;
+  agencyName?: string;
+  createdDate?: string;
+  lastReviewedDate?: string;
+  apiCallsTotal?: number;
+  exportCountTotal?: number;
+  targetPlatforms?: PlatformHubId[];
+}
+
+export type PlatformHubId =
+  | 'data.go.th'
+  | 'gdcatalog.go.th'
+  | 'dxc'
+  | 'linkage_center'
+  | 'thang_rath'
+  | 'fatf';
+
+export interface PlatformHubInfo {
+  id: PlatformHubId;
+  name: string;
+  scope: 'ประเทศไทย' | 'สากล';
+  description: string;
+  requirementNote: string;
+}
+
+export interface SourceHealthStatus {
+  id: string;
+  sourceName: string;
+  agency: string;
+  endpoint: string;
+  status: 'Connected' | 'Paused' | 'Disconnected';
+  latencyMs: number;
+  lastCheckedAt: string;
+  uptimePercent: number;
 }
 
 export interface DataDictionaryField {
