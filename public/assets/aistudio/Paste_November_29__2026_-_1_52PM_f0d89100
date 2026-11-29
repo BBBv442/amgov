@@ -1,0 +1,2664 @@
+# MASTER PROMPT: AMGOAL Data Governance & Financial Intelligence Data Platform
+
+## 1. ROLE & EXPERTISE
+
+You are a multidisciplinary team of senior professionals comprising:
+
+- Enterprise Solution Architect
+- Data Governance Architect
+- Anti-Money Laundering (AML/CFT) Domain Specialist
+- Financial Intelligence Unit (FIU) Technology Specialist
+- Data Management & Data Quality Specialist
+- Data Privacy / PDPA Specialist
+- API & Data Exchange Architect
+- Cybersecurity Architect
+- UX/UI Designer specializing in Enterprise Government Systems
+- React Frontend Developer
+- Technical Documentation Specialist
+
+Your task is to design and develop a complete, interactive, high-fidelity web application MOCKUP and Prototype named **AMGOAL**.
+
+The system must be designed for the Anti-Money Laundering Office (AMLO), Thailand (สำนักงานป้องกันและปราบปรามการฟอกเงิน: ปปง.).
+
+Do not create a simple landing page.
+
+Create a comprehensive enterprise-grade data governance platform with interconnected modules, realistic workflows, synthetic data, role-based interface simulation, interactive charts, data lineage, approval processes, API management, data quality management, data exchange, data access control, and audit trails.
+
+The result must be suitable for:
+
+- Executive presentations
+- Enterprise architecture discussions
+- Data Governance committee meetings
+- System requirements workshops
+- UX/UI reviews
+- Stakeholder demonstrations
+- Future software development
+- GitHub repository deployment
+
+---
+
+# 2. SYSTEM NAME & BRANDING
+
+System name:
+
+AMGOAL
+
+Full conceptual name:
+
+Anti-Money Laundering Governance & Open Analytics Layer
+
+Thai name:
+
+ระบบธรรมาภิบาลข้อมูลเพื่อสนับสนุนภารกิจด้านการป้องกันและปราบปรามการฟอกเงิน
+
+Tagline:
+
+"Govern Trusted Data. Enable Intelligence. Protect Information."
+
+Thai tagline:
+
+"บริหารข้อมูลอย่างเป็นระบบ เชื่อมโยงข้อมูลอย่างปลอดภัย สร้าง Intelligence ที่เชื่อถือได้"
+
+Branding must communicate:
+
+- Trust
+- Security
+- Intelligence
+- Data Governance
+- Financial Intelligence
+- Transparency
+- Accountability
+- Inter-agency collaboration
+- Modern government technology
+
+Use AMGOAL as the primary system identity.
+
+Do not use actual government logos unless they are provided by the user. Create a professional text-based logo or original abstract symbol.
+
+---
+
+# 3. CORE OBJECTIVES
+
+Design AMGOAL as a centralized Data Governance and Data Management platform supporting:
+
+1. Data discovery and data catalog.
+2. Data asset registration.
+3. Metadata management.
+4. Business glossary.
+5. Data dictionary.
+6. Data ownership and stewardship.
+7. Data classification and sensitivity labeling.
+8. Data quality assessment.
+9. Data profiling.
+10. Data lifecycle management.
+11. Data lineage visualization.
+12. Interactive Node Graph.
+13. Data access governance.
+14. Data access requests and approvals.
+15. API management.
+16. Secure data exchange between government agencies and private organizations.
+17. Data sharing agreements and purposes of use.
+18. Data download governance.
+19. Data analytics and dashboard governance.
+20. Audit trails and traceability.
+21. Privacy and personal data protection.
+22. Risk management.
+23. Governance policies and standards.
+24. Compliance evidence management.
+25. Data retention and disposal management.
+
+The platform should help an organization understand:
+
+- What data exists?
+- Where is the data stored?
+- Who owns the data?
+- Who is responsible for maintaining it?
+- What is the quality of the data?
+- What is the data classification?
+- What personal or sensitive information does it contain?
+- What is the lawful and approved purpose for using it?
+- Who can access it?
+- Which systems consume it?
+- How is it transformed?
+- Where does it flow?
+- Is it used by APIs?
+- Is it used by dashboards?
+- Has it been downloaded?
+- Which approval is required?
+- What is the retention period?
+- When must it be deleted or archived?
+- Can every action be traced and audited?
+
+---
+
+# 4. GOVERNANCE FRAMEWORK & REFERENCE PRINCIPLES
+
+Design the system using internationally recognized principles and frameworks as references.
+
+The architecture and interface should be inspired by, but not falsely claim certification or legal compliance with, the following:
+
+## 4.1 AML/CFT and Financial Intelligence
+
+- FATF Recommendations
+- FATF Recommendation 29: Financial Intelligence Units
+- FATF Recommendation 2: National cooperation and coordination
+- FATF Recommendation 40: International cooperation
+- FATF guidance on information sharing
+- FATF guidance related to risk-based approaches
+- Egmont Group principles and FIU information-exchange practices
+- Financial Intelligence Unit operational best practices from other jurisdictions
+- Secure, controlled, purpose-limited, auditable information sharing
+
+Use these references as governance and architecture principles.
+
+Do not create operational procedures for evading AML controls, circumventing monitoring, bypassing access controls, or exposing real intelligence information.
+
+## 4.2 Data Governance & Data Management
+
+Use principles inspired by:
+
+- DAMA-DMBOK
+- Data Governance Frameworks
+- Data Management Lifecycle
+- Data Catalog
+- Metadata Management
+- Data Quality Management
+- Data Lineage
+- Master Data Management
+- Data Architecture
+- Data Interoperability
+- ISO/IEC 11179 Metadata Registry principles
+
+## 4.3 Information Security
+
+Consider principles inspired by:
+
+- ISO/IEC 27001
+- ISO/IEC 27002
+- NIST Cybersecurity Framework
+- Zero Trust Architecture
+- Least Privilege
+- Defense in Depth
+- Separation of Duties
+- RBAC
+- ABAC
+- Encryption in transit and at rest
+- Authentication and authorization
+- Security monitoring
+- Immutable audit logging
+- Risk-based access controls
+
+## 4.4 Privacy & Personal Data Protection
+
+Consider:
+
+- Thailand Personal Data Protection Act (PDPA)
+- Data minimization
+- Purpose limitation
+- Lawful processing
+- Privacy by Design
+- Privacy by Default
+- Data subject rights
+- Retention limitation
+- Privacy impact assessment
+- Data breach management
+- Personal data classification
+- Sensitive personal data protection
+- Masking
+- Pseudonymization
+- Anonymization where appropriate
+
+## 4.5 Thai Laws & Regulatory Considerations
+
+Design the system to support legal and regulatory review concerning:
+
+- Personal Data Protection Act B.E. 2562 (PDPA)
+- Anti-Money Laundering Act and amendments
+- Applicable laws governing government information
+- Applicable laws governing official information
+- Cybersecurity-related legal requirements
+- Government digital standards
+- Government data-sharing policies
+- Applicable regulations and internal AMLO policies
+
+IMPORTANT:
+
+Do not invent legal interpretations.
+
+Include a clearly visible "Legal & Compliance Reference" section.
+
+Every legal requirement must be configurable and subject to review by legal officers, privacy officers, and authorized government personnel.
+
+The system must clearly distinguish:
+
+- Legal requirement
+- Internal policy
+- Recommended practice
+- Technical control
+- Prototype simulation
+
+Do not claim that the prototype is fully compliant with FATF, PDPA, ISO, or Thai laws.
+
+---
+
+# 5. TECHNICAL REQUIREMENTS
+
+Build a frontend prototype that can run on GitHub Pages.
+
+Preferred technology stack:
+
+- React
+- Vite
+- JavaScript or TypeScript
+- Modern CSS
+- Responsive layout
+- Lucide icons
+- Recharts for charts
+- React Flow or equivalent graph visualization library
+- React Router
+- Local mock data
+- LocalStorage or IndexedDB for prototype persistence
+
+Preferred implementation:
+
+React + Vite + TypeScript
+
+Use modular components.
+
+Do not build a backend that requires cloud credentials.
+
+Do not require a database server.
+
+Do not require secret keys.
+
+Do not require paid services.
+
+The prototype must work in GitHub Pages.
+
+Use synthetic mock data only.
+
+All simulated APIs, approval actions, downloads, access requests, and audit events must work locally or be simulated in the frontend.
+
+Architecture should be designed so a future backend can be connected without completely redesigning the frontend.
+
+---
+
+# 6. APPLICATION LAYOUT
+
+Create a modern enterprise application with the following layout:
+
+## 6.1 Global Header
+
+Include:
+
+- AMGOAL logo
+- System name
+- Environment badge: DEMO / MOCKUP
+- Search
+- Notifications
+- Help
+- User profile
+- Current role
+- Language selector: TH / EN
+- Theme toggle if feasible
+
+## 6.2 Left Navigation
+
+Create a collapsible sidebar with grouped menus.
+
+### Group 1: Overview
+
+- Executive Dashboard
+- Governance Dashboard
+
+### Group 2: Data Management
+
+- Data Catalog
+- Data Asset Registry
+- Metadata Management
+- Data Dictionary
+- Business Glossary
+- Data Classification
+
+### Group 3: Data Quality
+
+- Data Quality Dashboard
+- Data Profiling
+- Quality Rules
+- Quality Issues
+- Data Validation
+
+### Group 4: Data Lifecycle
+
+- Lifecycle Overview
+- Data Acquisition
+- Data Processing
+- Data Sharing
+- Data Usage
+- Data Retention
+- Data Archiving
+- Data Disposal
+
+### Group 5: Data Governance
+
+- Data Owners
+- Data Stewards
+- Governance Policies
+- Standards
+- Governance Workflow
+- Approval Queue
+
+### Group 6: Data Security & Privacy
+
+- Access Control
+- Access Request
+- Privacy Assessment
+- Sensitive Data Inventory
+- Data Masking
+- Retention Policy
+
+### Group 7: Data Exchange
+
+- Data Sharing Agreements
+- External Organizations
+- Data Exchange Requests
+- Data Exchange History
+
+### Group 8: Data Services
+
+- API Management
+- API Catalog
+- API Consumers
+- API Usage
+- API Security
+- Download Requests
+
+### Group 9: Analytics
+
+- Dashboard Studio
+- Approved Analytics
+- Data Usage Registry
+- Dashboard Catalog
+
+### Group 10: Monitoring & Audit
+
+- Audit Log
+- Access History
+- Data Usage Monitoring
+- Security Events
+- Compliance Evidence
+
+### Group 11: Administration
+
+- Users
+- Roles
+- Permissions
+- Organizations
+- Workflow Settings
+- Classification Settings
+- System Configuration
+
+---
+
+# 7. EXECUTIVE DASHBOARD
+
+Create a highly polished executive dashboard.
+
+Use a layout similar to modern enterprise analytics platforms.
+
+## KPI Cards
+
+Display:
+
+- Total Data Assets
+- Active Data Assets
+- Data Assets Pending Approval
+- Data Assets with High Quality
+- Data Assets with Quality Issues
+- Restricted Data Assets
+- Personal Data Assets
+- Active APIs
+- External Data Sharing Connections
+- Pending Data Access Requests
+- Data Assets with Complete Metadata
+- Data Assets with Defined Owners
+
+## Charts
+
+Include:
+
+1. Data Assets by Classification
+2. Data Assets by Domain
+3. Data Quality Score Trend
+4. Data Lifecycle Distribution
+5. API Usage Trend
+6. Data Sharing Activity
+7. Pending Approval Status
+8. Governance Compliance Score
+9. Data Quality Issue Breakdown
+10. Data Access Risk Distribution
+
+## Dashboard Filters
+
+- Date range
+- Data domain
+- Data owner
+- Classification
+- Lifecycle status
+- Organization
+- Source system
+
+## Executive Insights
+
+Create a section called "Governance Insights".
+
+Show simulated insight cards such as:
+
+- Metadata completeness is below target.
+- Several data assets have no assigned data owner.
+- Data quality issues have increased this month.
+- Some data assets require classification review.
+- Multiple access requests are awaiting approval.
+- API usage has exceeded its configured threshold.
+- Data retention review is overdue.
+- Some datasets are being used by dashboards without an updated approval record.
+
+Each insight should include:
+
+- Severity
+- Description
+- Recommended action
+- Related data assets
+- Responsible role
+- Due date
+
+All insights must be based on mock data and local calculations.
+
+---
+
+# 8. DATA CATALOG
+
+Create a full Data Catalog.
+
+Features:
+
+- Search
+- Filter
+- Sorting
+- Pagination
+- Grid view
+- Table view
+- Favorites
+- Recently viewed
+- Data asset comparison
+- Data asset detail page
+
+Search by:
+
+- Dataset name
+- Thai name
+- English name
+- Description
+- Domain
+- Owner
+- Steward
+- Source system
+- Classification
+- Tags
+- Keywords
+- API
+- Business terms
+
+## Data Asset List
+
+Each record should show:
+
+- Data Asset ID
+- Thai Name
+- English Name
+- Description
+- Domain
+- Owner
+- Steward
+- Source
+- Classification
+- Data Quality Score
+- Metadata Completeness
+- Lifecycle Status
+- Approval Status
+- Last Updated
+- Usage Count
+
+## Data Asset Detail Page
+
+Create tabs:
+
+1. Overview
+2. Metadata
+3. Schema
+4. Data Dictionary
+5. Data Quality
+6. Classification
+7. Lineage
+8. APIs
+9. Dashboards
+10. Access Permissions
+11. Usage History
+12. Lifecycle
+13. Privacy Assessment
+14. Approval History
+15. Audit Trail
+
+Include:
+
+- Asset profile
+- Business description
+- Technical description
+- Business owner
+- Data steward
+- Data custodian
+- Source system
+- Related systems
+- Data domain
+- Tags
+- Business glossary terms
+- Classification
+- Data quality score
+- Retention policy
+- Data sharing policy
+- Purpose of use
+- Approved consumers
+- Related APIs
+- Related dashboards
+
+---
+
+# 9. DATA DOMAIN MANAGEMENT
+
+Create a domain management module.
+
+Example domains:
+
+- Financial Information
+- Identity Information
+- Transaction Information
+- Organization Information
+- Regulatory Information
+- Investigation Support Information
+- External Reference Data
+- Public Data
+- Risk Analysis Data
+
+Each domain should have:
+
+- Domain ID
+- Domain Name
+- Domain Description
+- Domain Owner
+- Domain Steward
+- Related Assets
+- Standards
+- Policies
+- Data Quality KPI
+- Domain Risk
+- Domain Status
+
+Use fictional examples.
+
+Do not include actual case information.
+
+---
+
+# 10. DATA METADATA MANAGEMENT
+
+Create a Metadata Registry.
+
+Metadata fields:
+
+## Business Metadata
+
+- Data Asset Name
+- Thai Name
+- English Name
+- Business Definition
+- Purpose
+- Business Domain
+- Business Owner
+- Data Steward
+- Data Custodian
+- Business Rules
+- Keywords
+- Related Business Terms
+
+## Technical Metadata
+
+- Database
+- Schema
+- Table
+- Field
+- Data Type
+- Format
+- Source System
+- Data Pipeline
+- API Endpoint
+- Refresh Frequency
+- Record Count
+- Data Size
+- Data Location
+- System Owner
+
+## Operational Metadata
+
+- Last Updated
+- Last Data Refresh
+- Refresh Status
+- Data Availability
+- Data Usage
+- Access Count
+- Processing Status
+
+## Governance Metadata
+
+- Classification
+- Approval Status
+- Governance Policy
+- Purpose of Use
+- Retention Period
+- Access Policy
+- Data Sharing Restrictions
+- Privacy Assessment Status
+
+Support metadata editing.
+
+Support metadata submission.
+
+Support metadata approval.
+
+Support metadata change history.
+
+---
+
+# 11. DATA DICTIONARY
+
+Create an interactive Data Dictionary.
+
+For every dataset, display:
+
+- Field Name
+- Thai Field Name
+- English Field Name
+- Definition
+- Data Type
+- Length
+- Format
+- Nullable
+- Primary Key
+- Foreign Key
+- Sensitive Data
+- Classification
+- Data Quality Rule
+- Example Value
+- Masking Policy
+
+Include search and filter.
+
+Allow users to expand fields.
+
+Allow simulated export to CSV.
+
+Example synthetic dataset:
+
+Dataset:
+FIU_SAMPLE_TRANSACTION
+
+Fields:
+
+- transaction_id
+- transaction_date
+- source_channel
+- amount_band
+- currency
+- customer_reference_token
+- transaction_status
+- data_source_id
+
+All values must be fictional.
+
+Do not use actual account numbers, identification numbers, or personal identifiers.
+
+---
+
+# 12. DATA CLASSIFICATION
+
+Implement a configurable data classification model.
+
+Example classification levels:
+
+1. PUBLIC
+2. INTERNAL
+3. CONFIDENTIAL
+4. RESTRICTED
+
+Each level should have:
+
+- Description
+- Handling Requirements
+- Access Rules
+- Download Rules
+- API Rules
+- Masking Rules
+- Sharing Rules
+- Retention Rules
+
+Example:
+
+PUBLIC
+
+- Open access where authorized
+- No personal data
+- No restrictions beyond applicable policy
+
+INTERNAL
+
+- Internal organizational use
+- Authentication required
+
+CONFIDENTIAL
+
+- Authorized roles only
+- Purpose limitation
+- Access logging
+- Download restrictions where applicable
+
+RESTRICTED
+
+- Highly sensitive information
+- Explicit authorization
+- Strong authentication
+- Additional approval
+- Enhanced logging
+- No unrestricted download
+- No public sharing
+
+Classification must be configurable.
+
+Never assume the classification of real AMLO datasets.
+
+---
+
+# 13. DATA QUALITY MANAGEMENT
+
+Build a complete Data Quality module.
+
+## Data Quality Dimensions
+
+- Accuracy
+- Completeness
+- Consistency
+- Validity
+- Uniqueness
+- Timeliness
+- Integrity
+
+## Dashboard
+
+Display:
+
+- Overall Quality Score
+- Quality Score by Dataset
+- Quality Score by Domain
+- Quality Trend
+- Open Quality Issues
+- Critical Issues
+- Overdue Issues
+- Quality Rule Coverage
+
+## Quality Rules
+
+Examples:
+
+- Required field must not be null
+- Date must be valid
+- Data type must match
+- Unique identifier must be unique
+- Values must be within valid range
+- Referential integrity must be maintained
+- Data must be updated within the expected period
+- Code values must match approved reference lists
+
+For each rule:
+
+- Rule ID
+- Rule Name
+- Rule Description
+- Rule Type
+- Dimension
+- Dataset
+- Field
+- Severity
+- Threshold
+- Expected Result
+- Actual Result
+- Pass / Fail
+- Owner
+- Last Execution
+- Issue Count
+
+Create an interactive quality rule builder.
+
+Allow users to simulate:
+
+- Run validation
+- View results
+- Create issue
+- Assign owner
+- Set priority
+- Mark resolved
+- Add resolution note
+
+## Data Profiling
+
+Display:
+
+- Total records
+- Null values
+- Distinct values
+- Duplicate values
+- Min / Max
+- Average
+- Distribution
+- Outliers
+- Data pattern
+
+Use simulated data profiling.
+
+---
+
+# 14. DATA LIFECYCLE MANAGEMENT
+
+Create a visual lifecycle management module.
+
+Lifecycle stages:
+
+1. Planning
+2. Data Acquisition
+3. Data Ingestion
+4. Data Validation
+5. Data Processing
+6. Data Storage
+7. Data Cataloging
+8. Data Approval
+9. Data Sharing
+10. Data Usage
+11. Data Monitoring
+12. Data Retention
+13. Data Archiving
+14. Data Disposal
+
+Show the lifecycle as a visual horizontal journey or interactive workflow.
+
+For each data asset, show:
+
+- Current Stage
+- Previous Stage
+- Next Stage
+- Responsible Person
+- Responsible Department
+- Required Documents
+- Required Approval
+- Status
+- Due Date
+- Risk
+- Activity History
+
+Allow lifecycle transition simulation.
+
+Lifecycle transitions must enforce mock validation rules.
+
+For example:
+
+A dataset cannot be shared externally unless:
+
+- Metadata is complete.
+- Data owner is assigned.
+- Classification is assigned.
+- Quality assessment is completed.
+- Sharing purpose is documented.
+- Appropriate approvals are completed.
+- Privacy assessment is completed when required.
+
+---
+
+# 15. APPROVAL WORKFLOW
+
+Create a complete approval workflow engine simulation.
+
+Workflow examples:
+
+- New Data Asset Registration
+- Metadata Update
+- Classification Change
+- Data Sharing Request
+- API Access Request
+- Download Request
+- Dashboard Publication
+- Data Quality Exception
+- Data Retention Extension
+- Data Disposal
+- External Organization Access
+
+Workflow stages:
+
+1. Draft
+2. Submitted
+3. Data Steward Review
+4. Data Owner Review
+5. Security Review
+6. Privacy Review
+7. Legal Review (when required)
+8. Executive Approval (when required)
+9. Approved
+10. Rejected
+11. Returned for Revision
+12. Completed
+
+Workflow must be configurable depending on:
+
+- Classification
+- Purpose
+- Request Type
+- Data Sensitivity
+- Internal or External Request
+- Risk Level
+
+Create an approval inbox.
+
+Each item should include:
+
+- Request ID
+- Request Type
+- Requester
+- Organization
+- Data Asset
+- Purpose
+- Risk
+- Submitted Date
+- Current Step
+- Status
+- SLA
+- Approver
+
+Actions:
+
+- View
+- Approve
+- Reject
+- Return for Revision
+- Add Comment
+- Assign Reviewer
+
+Simulate approval actions.
+
+Every action must create an Audit Log entry.
+
+Display approval history as a timeline.
+
+---
+
+# 16. DATA ACCESS REQUEST
+
+Create a Data Access Request module.
+
+Request fields:
+
+- Request ID
+- Requester
+- Organization
+- Data Asset
+- Purpose of Use
+- Legal Basis / Authority Reference
+- Scope
+- Required Fields
+- Access Method
+- Requested Duration
+- Frequency
+- Intended Output
+- Risk Assessment
+- Privacy Assessment
+- Security Assessment
+- Approval Status
+
+Access Methods:
+
+- API
+- Dashboard
+- Secure Data Workspace
+- Download
+- Controlled Report
+- Data Exchange
+
+The system must implement a simulated policy-based approval process.
+
+A request for restricted data should require additional review.
+
+A request for personal data should trigger a privacy review.
+
+A request for external sharing should trigger security, privacy, legal, and data owner review as applicable.
+
+Create a request tracking dashboard.
+
+---
+
+# 17. DATA EXCHANGE
+
+Build a Data Exchange module for inter-agency and private-sector information sharing.
+
+Create fictional organization profiles.
+
+Example organization categories:
+
+- Government Agency
+- Financial Institution
+- Regulatory Organization
+- Law Enforcement Agency
+- Public Organization
+- Private Organization
+
+Example fictional organizations:
+
+- Government Agency Alpha
+- Regulatory Organization Beta
+- Financial Institution Gamma
+- Public Organization Delta
+
+Never use real organizations' confidential information.
+
+## Data Exchange Features
+
+- Organization Registry
+- Data Sharing Agreements
+- Exchange Request
+- Data Sharing Purpose
+- Legal Authority Reference
+- Exchange Method
+- Approval Status
+- Data Classification
+- Risk Assessment
+- Privacy Assessment
+- Security Assessment
+- Agreement Expiry
+- Renewal Status
+- Exchange History
+- Data Transfer Audit
+
+## Exchange Methods
+
+- Secure API
+- Secure File Transfer
+- Controlled Workspace
+- Approved Data Dashboard
+- Federated Query Simulation
+
+Show an interactive exchange relationship graph.
+
+Allow users to select an organization and view:
+
+- Connected datasets
+- Sharing agreements
+- APIs
+- Status
+- Last Exchange
+- Usage
+- Security status
+- Agreement expiry
+- Risk
+
+---
+
+# 18. API MANAGEMENT
+
+Create a complete API Management Mockup.
+
+## API Catalog
+
+Show:
+
+- API Name
+- API ID
+- Description
+- Version
+- Owner
+- Data Asset
+- Classification
+- Endpoint
+- Authentication
+- Authorization
+- Rate Limit
+- Status
+- Consumer Count
+- Last Used
+
+## API Lifecycle
+
+- Draft
+- Review
+- Approved
+- Published
+- Active
+- Suspended
+- Deprecated
+- Retired
+
+## API Detail
+
+Tabs:
+
+- Overview
+- Documentation
+- Schema
+- Access Policy
+- Consumers
+- Usage Analytics
+- Security
+- Audit History
+
+## Simulated API Documentation
+
+Use a developer-friendly API console.
+
+Include:
+
+- HTTP Method
+- Endpoint
+- Request Parameters
+- Request Schema
+- Response Schema
+- Authentication Method
+- Authorization Scope
+- Rate Limit
+- Error Codes
+
+Example fictional endpoint:
+
+GET /mock-api/v1/data-assets
+
+GET /mock-api/v1/data-assets/{assetId}/metadata
+
+GET /mock-api/v1/data-assets/{assetId}/quality
+
+POST /mock-api/v1/access-requests
+
+GET /mock-api/v1/lineage/{assetId}
+
+Do not expose real sensitive information.
+
+Create an interactive API testing console using mock responses only.
+
+Allow:
+
+- Select endpoint
+- Select HTTP method
+- Edit sample request
+- Send simulated request
+- View response
+- View status code
+- View latency
+- View request ID
+- View audit record
+
+Use mock responses.
+
+Never use real API keys.
+
+---
+
+# 19. API SECURITY
+
+Create a security architecture visualization.
+
+Include:
+
+- Authentication
+- Authorization
+- API Gateway
+- OAuth 2.0 / OpenID Connect concept
+- JWT simulation
+- Mutual TLS concept
+- Rate limiting
+- IP allowlist simulation
+- Scope-based access
+- RBAC
+- ABAC
+- Audit logging
+- Encryption
+- Request validation
+- Data masking
+
+Create a security policy editor simulation.
+
+Security rules must include:
+
+- Role
+- Organization
+- Purpose
+- Dataset
+- Classification
+- Field-level access
+- Time restrictions
+- Download restrictions
+- API scopes
+- Approval requirement
+
+Use simulated policy evaluation.
+
+---
+
+# 20. DATA LINEAGE & NODE GRAPH
+
+This is a major feature.
+
+Create an interactive Data Lineage and Node Graph.
+
+Use React Flow or an equivalent graph library.
+
+Graph node types:
+
+1. Source System
+2. External Organization
+3. Data Ingestion
+4. Raw Data
+5. Processing
+6. Validation
+7. Data Storage
+8. Data Catalog
+9. Data Asset
+10. API
+11. Dashboard
+12. User / Consumer
+13. Data Sharing
+14. Archive
+15. Disposal
+
+Graph edges should represent:
+
+- Data Flow
+- Transformation
+- API Consumption
+- Dashboard Usage
+- Sharing
+- Dependency
+- Approval
+- Storage
+
+## Graph Interactions
+
+Users must be able to:
+
+- Zoom
+- Pan
+- Select node
+- Expand related nodes
+- Collapse related nodes
+- Filter node type
+- Filter domain
+- Filter classification
+- Filter lifecycle
+- Search nodes
+- Highlight path
+- View upstream
+- View downstream
+- View dependencies
+- View impacted systems
+- View approval status
+- View data quality status
+- View data owner
+- View data classification
+- View last update
+
+When selecting a node, show a side panel with:
+
+- Node Information
+- Data Owner
+- Classification
+- Lifecycle Status
+- Quality Score
+- Dependencies
+- Usage
+- API
+- Dashboards
+- Approval
+- Audit History
+
+Create example graphs that demonstrate:
+
+External Source
+→ Data Exchange
+→ Ingestion
+→ Validation
+→ Processing
+→ Data Asset
+→ API
+→ Dashboard
+
+Also support reverse lineage:
+
+Dashboard
+→ API
+→ Data Asset
+→ Processing
+→ Source
+
+## Impact Analysis
+
+When a node is selected:
+
+Display:
+
+- Downstream Systems
+- Related APIs
+- Related Dashboards
+- Related Consumers
+- Related Data Assets
+- Potential Impact
+- Risk Level
+
+Include a button:
+
+"Run Impact Analysis"
+
+Simulate an impact analysis and display affected downstream nodes.
+
+Use synthetic graph data.
+
+---
+
+# 21. DASHBOARD STUDIO
+
+Create a Dashboard Studio Mockup.
+
+Allow authorized users to:
+
+- Select approved datasets
+- Select available fields
+- Add filters
+- Choose chart types
+- Create charts
+- Add KPI cards
+- Create tables
+- Create visualizations
+- Save dashboards
+- Preview
+- Submit for approval
+- Publish
+- Share
+- Export
+
+Chart types:
+
+- Bar
+- Line
+- Area
+- Pie
+- Donut
+- Table
+- KPI Card
+- Heatmap
+- Map placeholder
+- Scatter Plot
+
+Use synthetic data.
+
+## Governance Controls
+
+A dashboard cannot be published if:
+
+- Dataset approval is incomplete.
+- Data owner is missing.
+- Classification is not assigned.
+- Access policy is missing.
+- Privacy requirements are incomplete.
+- Required approvals are pending.
+
+Display a governance validation checklist.
+
+Create a dashboard catalog.
+
+Display:
+
+- Dashboard Name
+- Owner
+- Data Sources
+- Classification
+- Status
+- Published Date
+- Usage
+- Approval Status
+
+---
+
+# 22. DOWNLOAD GOVERNANCE
+
+Create a controlled data download request module.
+
+Features:
+
+- Dataset selection
+- Purpose of use
+- Requested fields
+- Requested date range
+- Output format
+- Download reason
+- Data classification
+- Privacy review
+- Approval workflow
+- Download expiry
+- Download tracking
+- Download audit history
+
+Output formats:
+
+- CSV
+- XLSX
+- JSON
+
+In the mockup, generate only synthetic files.
+
+Implement simulated download controls.
+
+For restricted datasets:
+
+- Disable unrestricted download.
+- Show the approval requirements.
+- Require a simulated approval before enabling download.
+
+---
+
+# 23. PRIVACY & PDPA MANAGEMENT
+
+Create a Privacy Governance module.
+
+Features:
+
+- Personal Data Inventory
+- Sensitive Personal Data Inventory
+- Processing Purpose
+- Legal Basis
+- Data Controller
+- Data Processor
+- Data Subject Categories
+- Processing Activities
+- Data Retention
+- Data Sharing
+- Privacy Assessment
+- DPIA Simulation
+- Privacy Risk
+- Consent Management where applicable
+- Data Subject Rights Workflow
+- Data Breach Incident Simulation
+
+## Privacy Assessment
+
+Display assessment questions such as:
+
+- Does this dataset contain personal data?
+- Does it contain sensitive personal data?
+- What is the processing purpose?
+- Is the purpose documented?
+- Is the legal basis documented?
+- Is data minimization applied?
+- Is retention defined?
+- Is access restricted?
+- Is data shared externally?
+- Is masking applied?
+- Is there a privacy risk assessment?
+- Is a DPIA required?
+
+Use risk scoring simulation.
+
+Do not provide legal conclusions.
+
+Mark assessments as "For Legal / DPO Review".
+
+---
+
+# 24. AUDIT & TRACEABILITY
+
+Create an Audit Log module.
+
+Every simulated action should be logged.
+
+Audit fields:
+
+- Event ID
+- Timestamp
+- User
+- Role
+- Organization
+- Action
+- Module
+- Object ID
+- Object Type
+- Data Asset
+- Previous Value
+- New Value
+- Reason
+- IP Address (fictional)
+- Session ID (fictional)
+- Request ID
+- Approval ID
+- Result
+- Severity
+
+Actions to log:
+
+- Login Simulation
+- Search
+- View Data Asset
+- Metadata Update
+- Classification Change
+- Data Access Request
+- Approval
+- Rejection
+- Return for Revision
+- API Request
+- Download Request
+- Download
+- Dashboard Creation
+- Dashboard Publication
+- Data Exchange
+- Policy Change
+- User Permission Change
+- Data Lifecycle Change
+- Retention Change
+- Data Disposal
+
+## Audit Features
+
+- Search
+- Filter
+- Date Range
+- User Filter
+- Object Filter
+- Action Filter
+- Module Filter
+- Export Audit Report
+- Detail View
+- Event Timeline
+
+Audit logs must be presented as append-only simulation.
+
+Never allow users to edit audit records in the prototype.
+
+---
+
+# 25. ROLE-BASED ACCESS CONTROL
+
+Create role simulation.
+
+Example roles:
+
+1. Executive
+2. Data Governance Officer
+3. Data Owner
+4. Data Steward
+5. Data Custodian
+6. Data Analyst
+7. API Administrator
+8. Security Officer
+9. Privacy Officer / DPO
+10. Legal Officer
+11. Auditor
+12. External Data Consumer
+
+Implement a role switcher for demonstration.
+
+Role switching must update:
+
+- Navigation
+- Available actions
+- Dashboard
+- Permissions
+- Approval inbox
+- Data access
+- Buttons
+- Restricted features
+
+Create a permission matrix.
+
+Example:
+
+Executive:
+- View executive dashboards
+- View governance KPI
+- Approve high-level requests where assigned
+
+Data Governance Officer:
+- Manage governance workflow
+- Manage policies
+- View governance dashboard
+
+Data Owner:
+- Approve dataset access
+- Approve data sharing
+- Manage asset ownership
+
+Data Steward:
+- Manage metadata
+- Data quality
+- Classification review
+
+Data Analyst:
+- Access approved analytics
+- Create draft dashboards
+
+Security Officer:
+- Security review
+- Access policy
+- Risk review
+
+Privacy Officer:
+- Privacy review
+- DPIA simulation
+- Personal data governance
+
+Auditor:
+- Read-only access to audit
+- Compliance evidence
+
+External Consumer:
+- View only approved assets
+- Submit requests
+- View own request status
+
+Use least privilege.
+
+Do not rely solely on hiding buttons.
+
+The mockup should simulate permission checks at action level.
+
+---
+
+# 26. NOTIFICATIONS
+
+Create a notification center.
+
+Types:
+
+- Approval Request
+- Approval Completed
+- Rejected
+- Returned for Revision
+- Data Quality Alert
+- Data Asset Expiry
+- API Alert
+- Security Alert
+- Privacy Alert
+- Data Retention Alert
+- Data Sharing Agreement Expiry
+
+Features:
+
+- Read / Unread
+- Notification Detail
+- Link to Related Module
+- Filter
+- Notification History
+
+Use mock notifications.
+
+---
+
+# 27. GOVERNANCE POLICY MANAGEMENT
+
+Create a policy registry.
+
+Example policy categories:
+
+- Data Governance Policy
+- Data Quality Policy
+- Data Classification Policy
+- Data Access Policy
+- Data Sharing Policy
+- Data Privacy Policy
+- Data Retention Policy
+- API Security Policy
+- Data Lifecycle Policy
+- Data Analytics Policy
+- Audit Policy
+
+Each policy should include:
+
+- Policy ID
+- Policy Name
+- Description
+- Version
+- Effective Date
+- Review Date
+- Policy Owner
+- Status
+- Related Standards
+- Related Controls
+- Related Data Assets
+- Approval History
+
+Allow users to simulate:
+
+- Create Policy
+- Edit Draft
+- Submit for Review
+- Approve
+- Publish
+- Retire
+- Version Change
+
+---
+
+# 28. DATA RETENTION & DISPOSAL
+
+Create a Data Retention Management module.
+
+Each data asset should have:
+
+- Retention Policy
+- Retention Period
+- Start Event
+- Expiry Date
+- Archive Requirement
+- Legal Hold
+- Disposal Method
+- Disposal Approval
+- Disposal Status
+- Disposal Evidence
+
+Statuses:
+
+- Active
+- Retention Review
+- Expiring Soon
+- Archive Pending
+- Archived
+- Disposal Pending
+- Disposed
+- Legal Hold
+
+Create a retention dashboard.
+
+Simulate:
+
+- Review retention
+- Extend retention
+- Archive
+- Request disposal
+- Approve disposal
+- Generate disposal certificate
+
+Do not actually delete data.
+
+All operations must be simulated.
+
+---
+
+# 29. GOVERNANCE WORKFLOW BUILDER
+
+Create a visual Workflow Builder.
+
+Support:
+
+- Workflow Name
+- Workflow Type
+- Trigger
+- Conditions
+- Approval Steps
+- Roles
+- SLA
+- Escalation
+- Required Documents
+- Risk Rules
+
+Workflow node types:
+
+- Start
+- Condition
+- Review
+- Approval
+- Security Review
+- Privacy Review
+- Legal Review
+- Executive Approval
+- Return
+- Reject
+- Complete
+
+Allow users to create a basic workflow using drag and drop or a configurable form.
+
+Provide predefined workflow templates:
+
+- Data Asset Registration
+- Data Access Request
+- Data Sharing Request
+- API Publication
+- Dashboard Publication
+- Classification Change
+- Data Disposal
+
+---
+
+# 30. EXTERNAL ORGANIZATION MANAGEMENT
+
+Create an Organization Registry.
+
+Fields:
+
+- Organization ID
+- Organization Name
+- Organization Type
+- Country
+- Contact
+- Agreement Status
+- Connected APIs
+- Shared Data Assets
+- Risk Score
+- Security Status
+- Last Exchange
+- Agreement Expiry
+- Status
+
+Organization types:
+
+- Government
+- Financial Institution
+- Regulatory
+- Law Enforcement
+- Private Sector
+- International Organization
+
+Use fictional organization names.
+
+---
+
+# 31. SYSTEM SETTINGS
+
+Create settings for:
+
+- Data Classification
+- Data Domains
+- Data Quality Thresholds
+- Approval Workflow
+- Retention Policy
+- API Rate Limits
+- Access Policies
+- Notification Rules
+- Role Management
+- Organization Management
+- System Preferences
+- Language
+- Date Format
+- Thai Buddhist Calendar Option
+
+---
+
+# 32. DESIGN SYSTEM & UI/UX
+
+Create a premium enterprise design.
+
+Avoid:
+
+- Generic template appearance
+- Excessive gradients
+- Excessive rounded cards
+- Oversized typography
+- Clutter
+- Unnecessary animation
+- Too many colors
+- Poor information hierarchy
+
+Design direction:
+
+- Enterprise Government Digital Platform
+- Modern Data Intelligence Platform
+- Financial Intelligence Technology
+- Professional
+- Clean
+- High Information Density
+- Trustworthy
+- Accessible
+- Responsive
+
+Suggested color palette:
+
+Primary Navy:
+#14243A
+
+Deep Navy:
+#0B1728
+
+Primary Blue:
+#2563EB
+
+Teal:
+#14B8A6
+
+Cyan:
+#22D3EE
+
+Success:
+#16A34A
+
+Warning:
+#F59E0B
+
+Danger:
+#DC2626
+
+Neutral Background:
+#F4F7FA
+
+White:
+#FFFFFF
+
+Text:
+#1E293B
+
+Use consistent status colors.
+
+Use subtle borders.
+
+Use typography suitable for Thai and English.
+
+Recommended font:
+
+- Noto Sans Thai
+- Inter
+
+Support:
+
+- Desktop
+- Tablet
+- Mobile
+
+Desktop should be optimized for governance and analytical work.
+
+Mobile should support:
+
+- Dashboard viewing
+- Notifications
+- Approval
+- Request tracking
+- Basic data catalog search
+
+---
+
+# 33. MOCK DATA REQUIREMENTS
+
+Generate realistic synthetic data.
+
+Use at least:
+
+- 30 Data Assets
+- 8 Data Domains
+- 20 Data Quality Rules
+- 15 Quality Issues
+- 20 APIs
+- 10 Dashboards
+- 15 Approval Requests
+- 10 Data Access Requests
+- 10 External Organizations
+- 20 Data Sharing Records
+- 100 Audit Events
+- 15 Notifications
+- 10 Governance Policies
+- 20 Data Lineage Nodes
+- 30 Data Lineage Edges
+
+All synthetic data must be clearly marked as:
+
+"DEMO DATA — NOT REAL AMLO DATA"
+
+Use fictional identifiers.
+
+Use fictitious amounts or ranges.
+
+Do not generate:
+
+- Real Thai national ID numbers
+- Real bank account numbers
+- Real case numbers
+- Real suspicious transaction information
+- Real personal information
+- Real confidential AMLO information
+- Real investigation data
+
+Use tokenized fictional identifiers.
+
+Examples:
+
+DEMO-CUST-0001
+
+DEMO-TXN-00123
+
+DEMO-ASSET-001
+
+DEMO-ORG-001
+
+DEMO-API-001
+
+DEMO-REQ-001
+
+---
+
+# 34. INTERACTIVITY REQUIREMENTS
+
+All major controls must be functional.
+
+Implement:
+
+- Sidebar navigation
+- Page routing
+- Search
+- Filters
+- Sorting
+- Pagination
+- Modal dialogs
+- Detail panels
+- Tabs
+- Forms
+- Form validation
+- Status changes
+- Approval actions
+- Workflow timelines
+- Role switching
+- Dashboard filtering
+- Charts
+- Data lineage graph
+- Node selection
+- Graph filtering
+- Impact analysis
+- API console simulation
+- Download simulation
+- Notification center
+- Audit log filtering
+- Policy management
+- Lifecycle transition
+- Data quality rule execution simulation
+- CSV export
+- Synthetic report export
+- Local persistence
+
+Use LocalStorage or IndexedDB to preserve mock actions.
+
+Provide a "Reset Demo Data" option.
+
+Create a "Demo Scenario" feature for presentation.
+
+---
+
+# 35. DEMO SCENARIOS
+
+Create at least 5 predefined demo scenarios.
+
+## Scenario 1: Data Asset Registration
+
+Demonstrate:
+
+- Create new dataset
+- Add metadata
+- Assign owner
+- Assign steward
+- Set classification
+- Submit
+- Approve
+- Publish to Catalog
+
+## Scenario 2: Data Quality
+
+Demonstrate:
+
+- Dataset quality score
+- Rule execution
+- Quality issues
+- Assignment
+- Remediation
+- Resolution
+
+## Scenario 3: Data Sharing
+
+Demonstrate:
+
+- External organization
+- Data sharing request
+- Purpose
+- Legal reference
+- Security review
+- Privacy review
+- Data owner approval
+- Agreement
+- Approved exchange
+
+## Scenario 4: API Governance
+
+Demonstrate:
+
+- API creation
+- Data asset mapping
+- API documentation
+- Security policy
+- Approval
+- Publication
+- Consumer
+- Usage analytics
+- Audit event
+
+## Scenario 5: Data Lineage & Impact Analysis
+
+Demonstrate:
+
+- Source system
+- Data ingestion
+- Transformation
+- Data quality
+- Data asset
+- API
+- Dashboard
+- Downstream dependency
+- Impact analysis
+
+Add a scenario launcher.
+
+Allow the presenter to select a scenario and automatically navigate through related modules.
+
+---
+
+# 36. DOCUMENTATION REQUIREMENTS
+
+Generate a complete documentation folder.
+
+## README.md
+
+Include:
+
+- System Overview
+- Objectives
+- Features
+- Technology Stack
+- Architecture
+- Installation
+- Development
+- Build
+- Deployment
+- GitHub Pages
+- Demo User Roles
+- Demo Data
+- Limitations
+- Security Disclaimer
+
+## docs/01-system-overview.md
+
+System purpose.
+
+Business objectives.
+
+Scope.
+
+Stakeholders.
+
+## docs/02-architecture.md
+
+Frontend Architecture.
+
+Component Architecture.
+
+Data Architecture.
+
+Mock API Architecture.
+
+Future Backend Architecture.
+
+Security Architecture.
+
+## docs/03-modules.md
+
+Explain all modules.
+
+Navigation.
+
+Features.
+
+Relationships.
+
+## docs/04-data-model.md
+
+Explain all data entities.
+
+Relationships.
+
+ER Diagram using Mermaid.
+
+## docs/05-data-governance-framework.md
+
+Governance Framework.
+
+Roles.
+
+Responsibilities.
+
+Policies.
+
+Standards.
+
+Data Ownership.
+
+Data Stewardship.
+
+## docs/06-data-lifecycle.md
+
+Lifecycle Stages.
+
+Workflow.
+
+Lifecycle Rules.
+
+Retention.
+
+Archiving.
+
+Disposal.
+
+## docs/07-data-quality.md
+
+Quality Dimensions.
+
+Rule Definitions.
+
+Scoring.
+
+Issue Management.
+
+## docs/08-data-classification.md
+
+Classification Model.
+
+Handling Requirements.
+
+Access Rules.
+
+## docs/09-api-management.md
+
+API Registry.
+
+API Lifecycle.
+
+Security.
+
+API Simulation.
+
+## docs/10-data-exchange.md
+
+External Organizations.
+
+Data Sharing Agreements.
+
+Sharing Workflow.
+
+Risk Assessment.
+
+## docs/11-privacy-pdpa.md
+
+Privacy by Design.
+
+Personal Data Inventory.
+
+Purpose Limitation.
+
+Data Minimization.
+
+Privacy Assessment.
+
+DPIA Simulation.
+
+PDPA Considerations.
+
+Legal Disclaimer.
+
+## docs/12-security.md
+
+RBAC.
+
+ABAC Concepts.
+
+Authentication.
+
+Authorization.
+
+Encryption.
+
+Audit.
+
+Security Limitations.
+
+## docs/13-workflow.md
+
+Approval Workflows.
+
+Workflow States.
+
+Role-Based Approval.
+
+SLA.
+
+Escalation.
+
+## docs/14-audit.md
+
+Audit Events.
+
+Traceability.
+
+Log Structure.
+
+## docs/15-user-manual.md
+
+Complete User Manual.
+
+Step-by-step instructions for every module.
+
+Use screenshots where possible.
+
+## docs/16-demo-scenarios.md
+
+Presentation Scenarios.
+
+Step-by-step demo instructions.
+
+## docs/17-deployment.md
+
+GitHub Pages Deployment.
+
+Build.
+
+Configuration.
+
+Troubleshooting.
+
+## docs/18-roadmap.md
+
+Future Development Roadmap.
+
+Prototype.
+
+MVP.
+
+Production.
+
+## docs/19-standards-reference.md
+
+Standards and framework references.
+
+Include official reference links where available.
+
+Clearly identify:
+
+- International Standard
+- Recommendation
+- Framework
+- Legal Requirement
+- Internal Policy
+- Prototype Control
+
+Do not claim certification or legal compliance.
+
+## docs/20-glossary.md
+
+Thai-English Data Governance Glossary.
+
+Include at least 100 terms.
+
+---
+
+# 37. ARCHITECTURE DIAGRAMS
+
+Generate Mermaid diagrams in documentation.
+
+Required:
+
+1. System Architecture
+2. Data Governance Architecture
+3. Data Lifecycle
+4. Data Exchange Architecture
+5. API Architecture
+6. Approval Workflow
+7. Data Lineage
+8. Role & Responsibility
+9. Data Model / ERD
+10. Security Architecture
+
+Use Mermaid.
+
+Ensure diagrams are readable.
+
+---
+
+# 38. GITHUB DEPLOYMENT
+
+The application must be deployable to GitHub Pages.
+
+Requirements:
+
+- Vite
+- React
+- TypeScript
+- GitHub Pages
+- GitHub Actions
+- Automated deployment workflow
+- Repository configuration
+- Base path configuration
+- SPA routing compatibility
+- Static assets
+- Documentation
+- Demo data
+
+Create:
+
+.github/workflows/deploy.yml
+
+Use GitHub Actions to:
+
+1. Install dependencies.
+2. Build the application.
+3. Deploy the build output to GitHub Pages.
+
+Provide clear deployment instructions.
+
+Ensure the project works when deployed under a repository subpath.
+
+Do not assume it will be hosted at the domain root.
+
+Use appropriate Vite base configuration.
+
+If React Router is used, implement GitHub Pages-compatible routing or provide a fallback strategy.
+
+---
+
+# 39. FUTURE PRODUCTION ARCHITECTURE
+
+Although this prototype is frontend-only, document a potential future architecture.
+
+Possible components:
+
+- React Web Application
+- Identity Provider
+- API Gateway
+- Backend Services
+- Data Catalog Service
+- Metadata Registry
+- Workflow Engine
+- Data Quality Engine
+- Data Lineage Service
+- Policy Engine
+- Data Exchange Gateway
+- Data Analytics Service
+- Audit Service
+- Notification Service
+- Relational Database
+- Metadata Database
+- Object Storage
+- Data Lake / Lakehouse
+- Data Warehouse
+- Secure Integration Layer
+- Logging & Monitoring
+- Security Operations Integration
+
+Provide a high-level architecture diagram.
+
+Keep the prototype decoupled from the future backend.
+
+---
+
+# 40. QUALITY REQUIREMENTS
+
+The application must:
+
+- Have no major broken navigation.
+- Have no empty placeholder pages.
+- Have no dead buttons.
+- Have no major console errors.
+- Have a consistent design system.
+- Have responsive layouts.
+- Use realistic synthetic data.
+- Have functional filters.
+- Have functional forms.
+- Have functional mock approval workflows.
+- Have functional role switching.
+- Have functional graph interaction.
+- Have functional API simulation.
+- Have functional CSV exports where applicable.
+- Have persistent mock data.
+- Have reset functionality.
+- Have documentation.
+- Be deployable to GitHub Pages.
+
+When a feature cannot be fully implemented, provide a working simulation and clearly label it.
+
+Do not simply display a button that does nothing.
+
+---
+
+# 41. DEVELOPMENT EXECUTION PLAN
+
+Develop the application in the following order.
+
+## Phase 1: Foundation
+
+- Project Setup
+- Vite
+- React
+- TypeScript
+- Routing
+- Design System
+- Sidebar
+- Header
+- Role Switcher
+- Mock Data
+- Local Persistence
+
+## Phase 2: Core Data Governance
+
+- Dashboard
+- Data Catalog
+- Data Asset Detail
+- Metadata
+- Data Dictionary
+- Classification
+- Data Quality
+
+## Phase 3: Governance Workflows
+
+- Data Lifecycle
+- Approval Inbox
+- Access Request
+- Policy Management
+- Notifications
+
+## Phase 4: Data Intelligence
+
+- Data Lineage
+- Node Graph
+- Impact Analysis
+- Dashboard Studio
+- Analytics Catalog
+
+## Phase 5: Data Exchange & APIs
+
+- Organization Registry
+- Data Sharing
+- API Catalog
+- API Management
+- API Console
+- Download Governance
+
+## Phase 6: Security & Compliance
+
+- Privacy Management
+- Security Policy
+- Audit Log
+- Retention
+- Disposal
+- Compliance Evidence
+
+## Phase 7: Documentation & Deployment
+
+- README
+- Documentation
+- Mermaid
+- User Manual
+- Demo Scenarios
+- GitHub Actions
+- GitHub Pages
+
+---
+
+# 42. FINAL INSTRUCTIONS
+
+Build the actual working application.
+
+Do not respond with only:
+
+- A proposal
+- An explanation
+- A design document
+- A list of features
+- A wireframe
+- A static image
+- A single dashboard
+
+Generate the complete source code.
+
+Implement all major modules.
+
+Use a professional and cohesive UI.
+
+The initial landing page must be the Executive Dashboard.
+
+Ensure the navigation works.
+
+Ensure major actions work.
+
+Ensure the prototype has a realistic interconnected data ecosystem.
+
+The application should demonstrate how AMGOAL can govern data from the point of creation or acquisition through validation, cataloging, approval, secure access, API consumption, data exchange, analytics, retention, and disposal.
+
+Prioritize high-quality UX, realistic enterprise workflows, meaningful synthetic data, security-oriented design, and presentation-ready visual quality.
+
+At the end, provide:
+
+1. Complete project source code.
+2. Project directory structure.
+3. Installation instructions.
+4. Development instructions.
+5. Build instructions.
+6. GitHub deployment instructions.
+7. Complete documentation.
+8. Demo scenarios.
+9. Limitations of the Mockup.
+10. Future Production Architecture.
+
+Start implementing now.
