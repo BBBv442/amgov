@@ -142,7 +142,7 @@ export function SimpleOverviewView() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
             <div className="text-xs font-semibold text-[#2563EB]">
-              AMGOAL · ระบบธรรมาภิบาลข้อมูลเพื่อสนับสนุนภารกิจ ปปง.
+              AMGOV · ระบบธรรมาภิบาลข้อมูลเพื่อสนับสนุนภารกิจ ปปง.
             </div>
             <h1 className="mt-1 text-2xl font-bold text-[#14243A]">
               ภาพรวมการให้บริการข้อมูลและคุณภาพ 6 มิติมาตรฐานสากล
