@@ -1,4 +1,4 @@
-# AMGOAL — ระบบธรรมาภิบาลข้อมูลเพื่อสนับสนุนภารกิจด้านการป้องกันและปราบปรามการฟอกเงิน
+# AMGOV — ระบบธรรมาภิบาลข้อมูลเพื่อสนับสนุนภารกิจด้านการป้องกันและปราบปรามการฟอกเงิน
 
 > **Govern Trusted Data. Enable Intelligence. Protect Information.**  
 > **บริหารข้อมูลอย่างเป็นระบบ เชื่อมโยงข้อมูลอย่างปลอดภัย สร้าง Intelligence ที่เชื่อถือได้**
@@ -10,7 +10,7 @@
 ---
 
 ## 1. Project Overview
-**AMGOAL (Anti-Money Laundering Governance & Open Analytics Layer)** เป็นต้นแบบระบบบริหารจัดการและธรรมาภิบาลข้อมูล (Enterprise Data Governance Platform Prototype) สำหรับการนำเสนอแนวคิดเชิงสถาปัตยกรรมและกระบวนการทำงานของสำนักงาน ปปง. (AMLO) ครอบคลุมตั้งแต่การขึ้นทะเบียนข้อมูล (Data Catalog & Metadata) การตรวจคุณภาพข้อมูล 7 มิติ สายธารข้อมูลแบบโต้ตอบ (Interactive Node Graph Lineage & Impact Analysis) วงจรชีวิตข้อมูล 14 ระยะ กระบวนการอนุมัติ 12 ขั้นตอนตามหลัก Least-Privilege RBAC (12 Roles) การคุ้มครองข้อมูลส่วนบุคคล (PDPA/DPIA) การแลกเปลี่ยนข้อมูลกับหน่วยงานภายนอกผ่าน API ความปลอดภัยสูง (mTLS / OAuth 2.0 Simulation) และการตรวจสอบย้อนกลับได้ทุกขั้นตอน (Immutable Audit Trail)
+**AMGOV (Anti-Money Laundering Data Governance)** เป็นต้นแบบระบบบริหารจัดการและธรรมาภิบาลข้อมูล (Enterprise Data Governance Platform Prototype) สำหรับการนำเสนอแนวคิดเชิงสถาปัตยกรรมและกระบวนการทำงานของสำนักงาน ปปง. (AMLO) ครอบคลุมตั้งแต่การขึ้นทะเบียนข้อมูล (Data Catalog & Metadata) การตรวจคุณภาพข้อมูล 7 มิติ สายธารข้อมูลแบบโต้ตอบ (Interactive Node Graph Lineage & Impact Analysis) วงจรชีวิตข้อมูล 14 ระยะ กระบวนการอนุมัติ 12 ขั้นตอนตามหลัก Least-Privilege RBAC (12 Roles) การคุ้มครองข้อมูลส่วนบุคคล (PDPA/DPIA) การแลกเปลี่ยนข้อมูลกับหน่วยงานภายนอกผ่าน API ความปลอดภัยสูง (mTLS / OAuth 2.0 Simulation) และการตรวจสอบย้อนกลับได้ทุกขั้นตอน (Immutable Audit Trail)
 
 ---
 
@@ -36,7 +36,7 @@
 ---
 
 ## 4. Legal & Compliance Notice
-เอกสารและหน้าจอทั้งหมดของ AMGOAL มีวัตถุประสงค์เพื่อสาธิตแนวคิดการออกแบบระบบเท่านั้น:
+เอกสารและหน้าจอทั้งหมดของ AMGOV มีวัตถุประสงค์เพื่อสาธิตแนวคิดการออกแบบระบบเท่านั้น:
 - ระบบจำแนกความหมายระหว่าง **Legal Requirement**, **Internal Policy**, **Recommended Practice**, **Technical Control** และ **Prototype Simulation**
 - **ระบบนี้ไม่ให้คำแนะนำทางกฎหมายอัตโนมัติ (No Legal Advice)** และ **ไม่รับรองความสอดคล้องทางกฎหมาย (No Legal Certification)** กับ พ.ร.บ. ปปง., พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA), มาตรฐาน FATF หรือ ISO ใด ๆ
 - การกำหนดฐานกฎหมายและการประเมิน DPIA ในการใช้งานจริงต้องผ่านการพิจารณาโดยนิติกร (Legal Officer) และเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (DPO) ของหน่วยงานเสมอ
@@ -44,10 +44,10 @@
 ---
 
 ## 5. Architecture Summary
-AMGOAL แบ่งสถาปัตยกรรมหน้าบ้านออกเป็น 4 ชั้นหลัก:
+AMGOV แบ่งสถาปัตยกรรมหน้าบ้านออกเป็น 4 ชั้นหลัก:
 1. **Presentation Layer**: React 19 + Tailwind CSS + Recharts + Interactive SVG/HTML Lineage Graph
-2. **Governance Engine Layer (`src/utils/amgoalEngine.ts`)**: Pure TypeScript functions สำหรับ RBAC, Sharing Gate, Impact Analysis (BFS), Quality Scoring, Masking และ CSV Export (ผ่าน Unit Test 7/7)
-3. **State & Persistence Layer (`src/context/AmgoalContext.tsx`)**: จัดการสถานะจำลองร่วมกันและบันทึกลง `localStorage` พร้อมปุ่ม Reset Demo
+2. **Governance Engine Layer (`src/utils/AMGOVEngine.ts`)**: Pure TypeScript functions สำหรับ RBAC, Sharing Gate, Impact Analysis (BFS), Quality Scoring, Masking และ CSV Export (ผ่าน Unit Test 7/7)
+3. **State & Persistence Layer (`src/context/AMGOVContext.tsx`)**: จัดการสถานะจำลองร่วมกันและบันทึกลง `localStorage` พร้อมปุ่ม Reset Demo
 4. **Routing & Static Hosting**: `HashRouter` + Vite `base: './'` เพื่อรองรับการเปิดผ่าน GitHub Pages Subpath ได้โดยตรง
 
 ---
@@ -101,10 +101,10 @@ npm run build
 ├── docs/                           # เอกสารประกอบการใช้งานและสถาปัตยกรรม 20 ไฟล์
 ├── src/
 │   ├── components/                 # UI Modules (Shell, Dashboard, Catalog, Lineage, Approvals, etc.)
-│   ├── context/AmgoalContext.tsx   # Persistent Prototype State & Audit Triggering
+│   ├── context/AMGOVContext.tsx   # Persistent Prototype State & Audit Triggering
 │   ├── data/                       # Synthetic Seed Database (32 Assets, 10 Orgs, 20 APIs, 105 Audits)
-│   ├── types/amgoal.ts             # TypeScript Domain Models
-│   ├── utils/amgoalEngine.ts       # Pure Governance Logic & Unit Tests
+│   ├── types/AMGOV.ts             # TypeScript Domain Models
+│   ├── utils/AMGOVEngine.ts       # Pure Governance Logic & Unit Tests
 │   └── App.tsx                     # HashRouter Configuration
 ├── index.html
 ├── package.json
