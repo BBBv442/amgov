@@ -525,7 +525,7 @@ export function applyApprovalAction(
     timestamp: timestampIso,
     user: actorName,
     role: roleId,
-    organization: 'AMGOAL Prototype Environment',
+    organization: 'AMGOV Prototype Environment',
     action: auditAction,
     module: 'Approval Queue',
     objectId: target.id,
