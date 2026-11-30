@@ -1,4 +1,4 @@
-name: Deploy AMGOAL Prototype to GitHub Pages
+name: Deploy AMGOV Prototype to GitHub Pages
 
 on:
   push:
