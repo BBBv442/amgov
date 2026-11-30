@@ -1,5 +1,5 @@
 {
-  "name": "AMGOAL — ระบบธรรมาภิบาลข้อมูล สำนักงาน ปปง.",
+  "name": "AMGOV — ระบบธรรมาภิบาลข้อมูล สำนักงาน ปปง.",
   "description": "แพลตฟอร์มธรรมาภิบาลข้อมูลทางการเงินและการปราบปรามการฟอกเงิน ตามมาตรฐาน FATF, FIU Best Practices และ PDPA พร้อม Node Graph การแลกเปลี่ยนข้อมูล API ความปลอดภัยสูง",
   "requestFramePermissions": [],
   "majorCapabilities": [
